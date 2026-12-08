@@ -6,7 +6,7 @@ in plan.md; a pattern that fires becomes at least one case.
 Numbers 1-19 are stable (old `/testcases` numbering; tickets and notes reference them). 20-30 were
 added from real bugs the original lens missed. Add new rows at the end; never renumber.
 New rows and sharpened rows are added automatically by the Learn step (see SKILL.md core loop
-step 9) and logged in `method/lens-changelog.md`.
+step 9, which also decides where the edit is written) and logged in `method/lens-changelog.md`.
 
 **Highest historical yield:** 1-4, 6, 10 overall; on THH the classes that keep escaping to prod are
 15, 16, 17, 18, 19, 21, 22.

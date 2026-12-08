@@ -1,11 +1,12 @@
-# master-qa project config. Copy to project.yaml and fill in.
+# master-qa project config.
+# Copy to ~/.claude/thh-qa/project.yaml (outside the plugin, so updates never wipe it) and fill in.
 # Everything project-specific lives here so the skill itself stays portable.
 
 project: "THH"                       # display name only
 
-repos:
-  backend:  {path: "../backend",  default_branch: "dev"}
-  frontend: {path: "../frontend", default_branch: "dev"}
+repos:                               # use ABSOLUTE paths (config lives outside your workspace)
+  backend:  {path: "C:/path/to/backend",  default_branch: "dev"}
+  frontend: {path: "C:/path/to/frontend", default_branch: "dev"}
 
 envs:
   local:
@@ -71,4 +72,9 @@ owners:                              # routing by area; user can override per ti
   roles_security: 1
   match_report: 17
 
-evidence_dir: "./qa-runs"            # keep out of git
+evidence_dir: "C:/path/to/qa-runs"   # absolute; keep it outside any git repo
+
+# QA maintainers only: absolute path to your git clone of thehirehub/thh-qa-skills.
+# When set, the Learn step writes lens edits there for you to review and push.
+# Leave empty on developer machines: lessons go to ~/.claude/thh-qa/learned.md instead.
+skill_repo: ""

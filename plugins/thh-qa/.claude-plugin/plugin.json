@@ -1,6 +1,6 @@
 {
   "name": "thh-qa",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "master-qa: senior-QA skill for THH. Plan test cases, audit features and pulls, recheck fixes, find product gaps.",
   "author": {
     "name": "TheHireHub QA"

@@ -6,9 +6,9 @@ sessions, so this script inserts its own row tagged as an extension-class sessio
 ("thh-extension/master-qa"). Web logins and the user's own browser sessions stay alive.
 
 Usage:
-  python mint.py --config ../config/project.yaml --user 22            # prints the token
-  python mint.py --config ../config/project.yaml --user 22 --hours 4  # shorter lifetime
-  python mint.py --config ../config/project.yaml --revoke             # end every master-qa session
+  python mint.py --config ~/.claude/thh-qa/project.yaml --user 22            # prints the token
+  python mint.py --config ~/.claude/thh-qa/project.yaml --user 22 --hours 4  # shorter lifetime
+  python mint.py --config ~/.claude/thh-qa/project.yaml --revoke             # end every master-qa session
 Use the token as:  Authorization: Bearer <token>   (bearer requests need no X-CSRF header)
 
 Refuses: forbidden users/companies from config, THH staff/admins (user_type 3 or is_staff),
@@ -48,6 +48,7 @@ def main():
     ap.add_argument("--revoke", action="store_true", help="set status=0 on every master-qa session")
     a = ap.parse_args()
 
+    a.config = os.path.expanduser(a.config)
     cfg = yaml.safe_load(open(a.config, encoding="utf-8"))
     envcfg = (cfg.get("envs") or {}).get(a.env) or {}
     if envcfg.get("mode") != "full":

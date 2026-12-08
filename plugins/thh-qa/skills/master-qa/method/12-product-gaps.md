@@ -83,5 +83,5 @@ in `reporting/ticket-format.md`). No code-level fix direction in the description
 ## Learn
 
 A gap the user agreed to file that fits no row, or whose row's "Fires when" would not have sent you
-there -> add / sharpen a G-row at the end of this file (same rules as SKILL.md core loop step 9),
-and log it in `method/lens-changelog.md` with the row as `G<n>`.
+there -> add / sharpen a G-row at the end of this file (same rules as SKILL.md core loop step 9,
+including where the edit goes), and log it in `method/lens-changelog.md` with the row as `G<n>`.

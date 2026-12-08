@@ -13,9 +13,13 @@ and keep them in their own ranked list (`method/12-product-gaps.md`), never mixe
 
 ## Hard rules (never break)
 
-1. **Read `config/project.yaml` first.** If it does not exist, copy `config/project.example.yaml`,
-   ask the user to fill the blanks, and stop. Every project-specific fact (ports, DBs, account types,
-   roles, forbidden ids, ticket system, owners) comes from config, never from memory or guesswork.
+1. **Read the project config first.** Look in this order and use the first that exists:
+   `~/.claude/thh-qa/project.yaml` (preferred: survives plugin updates), then this skill's
+   `config/project.yaml` (legacy loose-skill installs). If neither exists, copy
+   `config/project.example.yaml` to `~/.claude/thh-qa/project.yaml`, ask the user to fill the blanks,
+   and stop. Every project-specific fact (ports, DBs, account types, roles, forbidden ids, ticket
+   system, owners) comes from config, never from memory or guesswork. Pass the same path to the
+   scripts as `--config`. "Config" below means this file.
 2. **Run preflight (`safety/env-guardrails.md`) before any runtime step.** If outbound email,
    payments or messaging are not stubbed or sandboxed, refuse to run runtime steps and say why.
 3. **Find, do not fix - no exceptions.** Never edit any file in the product repos (code, config,
@@ -104,9 +108,18 @@ pick-up flow).
    - A missing check rather than a pattern (security, a11y, data) -> add one bullet to the right
      method/07-10 section.
    - A filed product gap -> same test against the G-rows in method/12 (add / sharpen a G-row).
-   Apply the edit directly - skill files are not product repo, so hard rule 3 does not block it.
-   Log every edit as one line in `method/lens-changelog.md` (date, row #, add/sharpen, ticket).
-   Tell the user in one line what was learned. Never add a row for a one-off typo-level bug, and
+   **Where the edit goes** (skill files are not product repo, so hard rule 3 does not block it):
+   - `config.skill_repo` is set -> edit the files under `<skill_repo>/plugins/thh-qa/skills/master-qa/`
+     (the git clone), never the copy this skill was loaded from. Leave the edit uncommitted and tell
+     the user to review it with `git diff` and push.
+   - `config.skill_repo` is not set and this skill was loaded from a plugin cache
+     (path contains `plugins/cache`) -> do NOT edit skill files; they are overwritten on update.
+     Append the proposed row edit (file, row #, add/sharpen, exact new cell text, ticket, date) to
+     `~/.claude/thh-qa/learned.md` and tell the user to send it to QA.
+   - Otherwise (loose skill in `~/.claude/skills/`) -> edit in place.
+   Log every applied edit as one line in `method/lens-changelog.md` (date, row #, add/sharpen,
+   ticket) in the same location as the edit. Tell the user in one line what was learned and where
+   it was written. Never add a row for a one-off typo-level bug, and
    never from an unconfirmed or REFUTED finding.
 
 ## Parallel agents

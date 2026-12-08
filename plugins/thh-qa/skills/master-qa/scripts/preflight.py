@@ -1,7 +1,7 @@
 """Automate the checkable part of safety/env-guardrails.md. Prints PASS/WARN/FAIL per item.
 
 Usage:
-  python preflight.py --config ../config/project.yaml --env local
+  python preflight.py --config ~/.claude/thh-qa/project.yaml --env local
 Exit code 1 if any FAIL. Items that need human judgment are printed as MANUAL.
 """
 import argparse
@@ -31,6 +31,7 @@ def main():
     ap.add_argument("--config", required=True)
     ap.add_argument("--env", default="local")
     a = ap.parse_args()
+    a.config = os.path.expanduser(a.config)
     cfg = yaml.safe_load(open(a.config, encoding="utf-8"))
     base = os.path.dirname(os.path.abspath(a.config))
 
