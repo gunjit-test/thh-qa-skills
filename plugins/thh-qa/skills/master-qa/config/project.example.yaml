@@ -74,7 +74,7 @@ owners:                              # routing by area; user can override per ti
 
 evidence_dir: "C:/path/to/qa-runs"   # absolute; keep it outside any git repo
 
-# QA maintainers only: absolute path to your git clone of thehirehub/thh-qa-skills.
+# QA maintainers only: absolute path to your git clone of gunjit-test/thh-qa-skills.
 # When set, the Learn step writes lens edits there for you to review and push.
 # Leave empty on developer machines: lessons go to ~/.claude/thh-qa/learned.md instead.
 skill_repo: ""

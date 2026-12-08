@@ -9,7 +9,7 @@ push.
 In Claude Code:
 
 ```
-/plugin marketplace add thehirehub/thh-qa-skills
+/plugin marketplace add gunjit-test/thh-qa-skills
 /plugin install thh-qa@thh-qa-skills
 ```
 
@@ -27,7 +27,9 @@ Run it:
 
 ## Prerequisites
 
-- Claude Code with access to this private repo (GitHub auth via `gh auth login` or SSH).
+- Claude Code, and read access to this private repo: ask QA to add your GitHub account as a
+  collaborator on `gunjit-test/thh-qa-skills`, then make sure git can reach GitHub (Git Credential
+  Manager, `gh auth login`, or SSH).
 - Local THH backend and frontend running, pointed at a **local** QA database.
 - Python 3 for the helper scripts: `pip install -r plugins/thh-qa/skills/master-qa/scripts/requirements.txt`.
 - `bsk` CLI + browser extension, for UI checks (see `method/11-browser.md`).
