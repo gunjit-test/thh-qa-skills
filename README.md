@@ -27,13 +27,24 @@ Run it:
 
 ## Prerequisites
 
-- Claude Code, and read access to this private repo: ask QA to add your GitHub account as a
-  collaborator on `gunjit-test/thh-qa-skills`, then make sure git can reach GitHub (Git Credential
-  Manager, `gh auth login`, or SSH).
-- Local THH backend and frontend running, pointed at a **local** QA database.
-- Python 3 for the helper scripts: `pip install -r plugins/thh-qa/skills/master-qa/scripts/requirements.txt`.
-- `bsk` CLI + browser extension, for UI checks (see `method/11-browser.md`).
-- Optional: lead-engine MCP, only if you will file tickets.
+1. **Repo access.** Ask QA to add your GitHub account as a collaborator on
+   `gunjit-test/thh-qa-skills`. Git on your machine must be signed in to GitHub (Git Credential
+   Manager, `gh auth login`, or SSH).
+2. **Local THH stack.** Backend and frontend running on your machine, on **your own local DB**.
+   Never a shared, stage or prod DB: the skill seeds test rows (prefixed `qa<MMDD>-`) and cleans up
+   after.
+3. **Outbound turned off in the backend `.env`.** Email goes to a sink (Mailpit, or SMTP/SES keys
+   unset), Telegram/Slack/WhatsApp tokens unset, payment keys in test mode. Preflight refuses to run
+   runtime tests otherwise, so no real customer gets an email from your test.
+4. **Python 3 packages** for the helper scripts:
+   ```
+   pip install pyyaml requests pymysql pyjwt psutil
+   ```
+5. **Browser automation, for UI checks:** BrowserSkill (`bsk` CLI + Chrome extension + its
+   `browser-skill` Claude skill). Install with the
+   [BrowserSkill guide](https://github.com/Tencent/BrowserSkill/blob/main/AGENT_INSTALL.md), then
+   run `bsk doctor`. Without it, UI checks cannot run.
+6. **Optional:** lead-engine MCP, only if QA asks you to file tickets.
 
 ## First run: set up your config
 
