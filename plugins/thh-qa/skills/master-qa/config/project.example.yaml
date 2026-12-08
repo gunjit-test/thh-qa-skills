@@ -1,0 +1,74 @@
+# master-qa project config. Copy to project.yaml and fill in.
+# Everything project-specific lives here so the skill itself stays portable.
+
+project: "THH"                       # display name only
+
+repos:
+  backend:  {path: "../backend",  default_branch: "dev"}
+  frontend: {path: "../frontend", default_branch: "dev"}
+
+envs:
+  local:
+    mode: full                       # full | read_only | forbidden
+    backend_url: "http://localhost:5000"
+    frontend_url: "http://localhost:3000"
+    db: {engine: mysql, name: "thh_qa", host: "localhost"}
+    timezone: "UTC"                  # set the QA DB to UTC; a non-UTC DB hides naive-datetime bugs
+  stage:
+    mode: read_only                  # reads only: SET SESSION TRANSACTION READ ONLY, GET requests only
+    backend_url: "https://stage.example.com"
+  prod:
+    mode: forbidden
+
+# Scratch DBs per agent so parallel runs never collide.
+scratch_db_pattern: "thh_qa_{agent}"
+
+# How to obtain an auth token for a test user without a real login.
+auth:
+  method: script                     # script | api_login | cookie_sync
+  command: "python mint.py --user {user_id}"
+
+# Matrix dimensions. The skill picks cells from these.
+account_types: [normal, rpo_mini, rpo_full]
+roles: [super_admin, admin, client_scoped_admin, collaborator, hiring_manager, panelist, client_contact, candidate, anonymous]
+viewports: [1440, 1024, 390]
+locales: [en-IN, en-US]
+currencies: [INR, USD, EUR]
+
+# Fixtures that must exist before security/tenancy checks can run.
+fixtures:
+  tenants_required: 2                # two separate companies/agencies for cross-tenant checks
+  seed_prefix: "qa{MMDD}-"
+
+# Never touch these. Not read sessions, not mint tokens, not seed near them.
+forbidden:
+  user_ids: [344]
+  company_ids: [78]
+  emails_domains: ["thehirehub.ai"]  # never send real mail to these during tests
+
+# Outbound side effects. Preflight refuses runtime steps if any is "live".
+outbound:
+  email: mailpit                     # stub | mailpit | live
+  payments: test_mode                # stub | test_mode | live
+  messaging: "off"                     # telegram/slack/sms: off | stub | live
+  llm: live                          # live is allowed but note cost; stub for bulk runs
+  analytics: blocked                 # posthog/GA: blocked | live (block by exact host, never by substring)
+
+# Ticket system adapter. See reporting/ticket-format.md.
+tickets:
+  system: lead-engine                # lead-engine | jira | linear | github
+  title_style: plain                 # plain words, no file paths or function names in title
+  affects_line: true                 # every bug lists which account types it affects
+  max_attachments: 10
+  pace_seconds: [30, 300]            # random gap between filings
+  dedupe_search: true
+  reject_style: comment_and_todo     # comment_and_todo | qa_remark (lead-engine add_qa_remark -> back to *_pushed)
+  title_env_prefix: false            # environment goes in its own field, not the title
+
+owners:                              # routing by area; user can override per ticket
+  backend: 7
+  frontend: 6
+  roles_security: 1
+  match_report: 17
+
+evidence_dir: "./qa-runs"            # keep out of git

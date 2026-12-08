@@ -1,0 +1,16 @@
+{
+  "name": "thh-qa-skills",
+  "owner": {
+    "name": "TheHireHub QA"
+  },
+  "metadata": {
+    "description": "TheHireHub QA skills for Claude Code"
+  },
+  "plugins": [
+    {
+      "name": "thh-qa",
+      "source": "./plugins/thh-qa",
+      "description": "master-qa: plan test cases for a diff, audit a feature or pull, recheck fixes, and find product gaps on your local THH stack."
+    }
+  ]
+}

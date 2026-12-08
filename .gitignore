@@ -1,0 +1,9 @@
+# Per-machine config: each person copies project.example.yaml to project.yaml
+plugins/thh-qa/skills/master-qa/config/project.yaml
+
+# Run output
+qa-runs/
+evidence/
+__pycache__/
+*.pyc
+.DS_Store

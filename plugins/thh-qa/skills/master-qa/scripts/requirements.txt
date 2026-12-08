@@ -1,0 +1,6 @@
+pyyaml
+requests
+pymysql
+pyjwt        # mint.py
+# browser: driven via browser-skill (bsk); playwright only if config.browser.driver=playwright
+psutil       # optional, for RAM check in preflight
